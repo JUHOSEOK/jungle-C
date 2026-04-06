@@ -87,6 +87,42 @@ int main()
 void moveEvenItemsToBack(LinkedList *ll)
 {
 	/* add your code here */
+	ListNode *tail = ll->head;
+
+	int origin_size = ll->size;
+
+	ListNode dummy;
+	dummy.next = ll->head;
+	ListNode * cur = &dummy;
+
+	// 첫번째 부터 보는데 그값이 짝수면은 맨 마지막에 냅둬 
+
+		while (tail->next != NULL){
+			tail = tail->next;
+		}
+
+		for (int i = 0 ;i < origin_size; i++) {
+
+			if (cur->next->item % 2 == 0) {
+				ListNode *temp = cur->next;
+				cur->next = cur->next->next;
+
+				tail->next = temp;
+				
+				tail = temp;
+				temp->next = NULL;
+
+			}
+			else {
+				cur = cur->next;
+			}
+		}
+	
+
+		ll->head = dummy.next;
+
+
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

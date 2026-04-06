@@ -88,7 +88,35 @@ int main()
 
 int moveMaxToFront(ListNode **ptrHead)
 {
-    /* add your code here */
+	ListNode dummy;
+	dummy.next = *ptrHead;
+	ListNode *pre = &dummy;     // 현재 검사하는 노드의 바로 앞
+	ListNode *cur = *ptrHead;   // 현재 검사하는 노드
+
+	ListNode *maxPre = &dummy;  // 최댓값 노드의 바로 앞을 기억할 변수
+	int maxNum = -999999;       // 아주 작은 수로 시작
+
+	while (cur != NULL) {
+    if (cur->item > maxNum) {
+        maxNum = cur->item;
+        maxPre = pre;       // 최댓값을 발견하면 그 '직전 노드'를 딱 붙잡아!
+    }
+    pre = cur;              // 한 칸씩 전진
+    cur = cur->next;
+	}
+	ListNode *maxNode = maxPre->next;
+
+	// 1. 최댓값 노드를 원래 자리에서 쏙 빼기 (앞집과 뒷집 연결)
+	maxPre->next = maxNode->next;
+
+	// 2. 더미 노드 바로 뒤(맨 앞)에 최댓값 노드 꽂기
+	maxNode->next = dummy.next;
+	dummy.next = maxNode;
+
+	// 3. 진짜 헤드 포인터 업데이트
+	*ptrHead = dummy.next;
+
+
 }
 
 //////////////////////////////////////////////////////////////////////////////////

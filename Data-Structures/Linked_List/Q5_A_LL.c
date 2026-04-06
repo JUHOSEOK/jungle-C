@@ -38,7 +38,9 @@ int removeNode(LinkedList *ll, int index);
 
 int main()
 {
-	int c, i;
+	int c;
+	int i;
+	int c = -1; // 처음에 입력값도 못입력하고 종료되서 추가 
 	LinkedList ll;
 	LinkedList resultFrontList, resultBackList;
 
@@ -103,6 +105,27 @@ int main()
 void frontBackSplitLinkedList(LinkedList *ll, LinkedList *resultFrontList, LinkedList *resultBackList)
 {
 	/* add your code here */
+	
+	int frontSize = (ll->size + 1) / 2;
+	int backSize = ll->size - frontSize; 
+
+	// 1. 앞부분의 마지막 노드 주소를 담을 포인터 변수 선언
+	ListNode *frontLastNode = findNode(ll, frontSize - 1);
+
+	// 2. 만약 리스트가 비어있지 않다면(frontLastNode가 NULL이 아니라면)
+	if (frontLastNode != NULL) {
+    // 뒷부분 리스트의 시작점(head)은 앞부분 마지막 노드의 '다음' 노드야!
+    resultBackList->head = frontLastNode->next;
+    
+    // 앞부분 리스트는 여기서 끝내야 하니까 마침표(NULL)를 찍어주자.
+    frontLastNode->next = NULL;
+	}
+
+	// 3. 각 결과 리스트의 size와 head를 업데이트 해주기
+	resultFrontList->head = ll->head;
+	resultFrontList->size = frontSize;
+	resultBackList->size = backSize;
+	
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

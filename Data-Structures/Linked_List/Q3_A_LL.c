@@ -86,7 +86,44 @@ int main()
 
 void moveOddItemsToBack(LinkedList *ll)
 {
+	if(ll->head == NULL) {return;}
 	/* add your code here */
+	// ListNode *cur = ll->head;
+	
+
+	ListNode *temp = ll->head->next;
+	ListNode *tail = ll->head;
+
+	ListNode dummy;
+	dummy.next = ll->head;
+	ListNode *cur = &dummy;
+
+	int origin_size = ll->size;
+	
+	while (tail->next != NULL){
+			tail = tail->next;
+		}
+	//cur 위치를 짝수일때 바꾸고 홀수일때는 안바꾸기 
+	//처음에 cur은 그냥 두고 다음 cur->next를 검사 
+
+	//만약에 홀수면은 포인터 cur위치 안바꾸고 현재 cur 에 뒤에 위치
+	//두고 짝수면 다음(next)로 포인터 위치 이동 
+	for(int i = 0; i < origin_size; i++){
+		if (cur->next->item % 2 == 0) {
+			cur = cur->next;
+		}
+
+		else{		
+			ListNode *temp = cur->next;
+
+			cur->next = temp->next;
+
+			tail->next = temp;
+			tail = temp;
+			tail->next = NULL;
+
+		}
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

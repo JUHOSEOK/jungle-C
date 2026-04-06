@@ -51,34 +51,42 @@ int main()
 	ll2.head = NULL;
 	ll2.size = 0;
 
-	printf("1: Insert an integer to the linked list 1:\n");
-	printf("2: Insert an integer to the linked list 2:\n");
-	printf("3: Create the alternate merged linked list:\n");
-	printf("0: Quit:\n");
+	// printf("1: Insert an integer to the linked list 1:\n");
+	// printf("2: Insert an integer to the linked list 2:\n");
+	// printf("3: Create the alternate merged linked list:\n");
+	// printf("0: Quit:\n");
+	printf("1: 연결 리스트 1에 정수 삽입\n");
+  printf("2: 연결 리스트 2에 정수 삽입\n");
+  printf("3: 교대로 병합된 연결 리스트 생성\n");
+  printf("0: 종료\n");
 
 	while (c != 0)
 	{
-		printf("Please input your choice(1/2/3/0): ");
+		// printf("Please input your choice(1/2/3/0): ");
+		printf("선택을 입력해주세요(1/2/3/0): ");
 		scanf("%d", &c);
 
 		switch (c)
 		{
 		case 1:
-			printf("Input an integer that you want to add to the linked list 1: ");
+			// printf("Input an integer that you want to add to the linked list 1: ");
+			printf("연결 리스트 1에 추가할 정수를 입력하세요: ");
 			scanf("%d", &i);
 			j = insertNode(&ll1, ll1.size, i);
 			printf("Linked list 1: ");
 			printList(&ll1);
 			break;
 		case 2:
-			printf("Input an integer that you want to add to the linked list 2: ");
+			// printf("Input an integer that you want to add to the linked list 2: ");
+			printf("연결 리스트 2에 추가할 정수를 입력하세요: ");
 			scanf("%d", &i);
 			j = insertNode(&ll2, ll2.size, i);
 			printf("Linked list 2: ");
 			printList(&ll2);
 			break;
 		case 3:
-		    printf("The resulting linked lists after merging the given linked list are:\n");
+		    // printf("The resulting linked lists after merging the given linked list are:\n");
+			printf("주어진 연결 리스트를 병합한 후의 결과 연결 리스트:\n");
 			alternateMergeLinkedList(&ll1, &ll2); // You need to code this function
 			printf("The resulting linked list 1: ");
 			printList(&ll1);
@@ -103,7 +111,28 @@ int main()
 
 void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2)
 {
-    /* add your code here */
+  // 1. 기차 1을 탐색할 손가락(cur)을 맨 앞에 올립니다.
+  ListNode *cur = ll1->head;
+
+  while (cur != NULL && ll2->head != NULL) {
+
+		ListNode *temp1 = cur->next;
+		ListNode *temp2 = ll2->head->next;
+
+		cur->next = ll2->head;
+
+		ll2->head->next = temp1;
+
+		ll2->head = temp2;
+
+		cur = temp1;
+
+
+		ll1->size++;
+		ll2->size--;
+		
+  }
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
